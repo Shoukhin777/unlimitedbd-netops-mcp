@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-netops-mcp",
+  "title": "UnlimitedBD NetOps MCP",
+  "summary": "Serve local read-only network interface inventory and Linux cumulative interface counters through a narrowly scoped MCP server.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+; MCP Python SDK 2.3.0",
+  "dependencies": [
+    "mcp==2.3.0"
+  ],
+  "interface": {
+    "kind": "mcp-stdio",
+    "example": "python server.py",
+    "inputs": "No filesystem paths, URLs, addresses or shell commands are accepted. Counters are read from the fixed Linux procfs interface table.",
+    "outputs": "Local interface names and indices, plus Linux receive/transmit bytes, packets, errors and drops; explicit unsupported status on other systems.",
+    "limitations": "Local stdio only; no remote monitoring, configuration changes, packet capture, IP addresses, MAC addresses, traffic contents or probing. Interface names may reveal local topology; only connect trusted clients. Windows supports interface enumeration but not the Linux counter reader.",
+    "tools": [
+      {
+        "name": "list_interfaces",
+        "example_arguments": {}
+      },
+      {
+        "name": "read_interface_counters",
+        "example_arguments": {}
+      }
+    ]
+  },
+  "source_files": [
+    "core.py",
+    "server.py"
+  ],
+  "test_files": [
+    "test_core.py",
+    "test_protocol.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "mcp",
+    "network-monitoring",
+    "netops",
+    "linux",
+    "windows",
+    "telemetry",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source"
+  ],
+  "hashtags": [
+    "#Mcp",
+    "#NetworkMonitoring",
+    "#Netops",
+    "#Linux",
+    "#Windows",
+    "#Telemetry",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Serve local read-only network interface inventory and Linux cumulative interface counters through a narrowly scoped MCP server. Inputs: No filesystem paths, URLs, addresses or shell commands are accepted. Counters are read from the fixed Linux procfs interface table. Outputs: Local interface names and indices, plus Linux receive/transmit bytes, packets, errors and drops; explicit unsupported status on other systems. Limits: Local stdio only; no remote monitoring, configuration changes, packet capture, IP addresses, MAC addresses, traffic contents or probing. Interface names may reveal local topology; only connect trusted clients. Windows supports interface enumeration but not the Linux counter reader.",
+  "bundled_original_sources": [],
+  "metadata_format": "Custom discovery metadata; not execution authorization."
+}

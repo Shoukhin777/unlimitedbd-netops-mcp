@@ -1,0 +1,19 @@
+# UnlimitedBD NetOps MCP
+
+> Serve local read-only network interface inventory and Linux cumulative interface counters through a narrowly scoped MCP server.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Server](server.py)
+- [Core](core.py)
+- [Core tests](test_core.py)
+- [Protocol tests](test_protocol.py)
+- [License](LICENSE)
+
+Inputs: No filesystem paths, URLs, addresses or shell commands are accepted. Counters are read from the fixed Linux procfs interface table.
+
+Outputs: Local interface names and indices, plus Linux receive/transmit bytes, packets, errors and drops; explicit unsupported status on other systems.
+
+Limits: Local stdio only; no remote monitoring, configuration changes, packet capture, IP addresses, MAC addresses, traffic contents or probing. Interface names may reveal local topology; only connect trusted clients. Windows supports interface enumeration but not the Linux counter reader.
